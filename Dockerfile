@@ -21,7 +21,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ARG BUNDLER_VERSION=2.6.9
 RUN gem install -N bundler -v ${BUNDLER_VERSION}
 
-ARG NODE_VERSION=18.18.0
+ARG NODE_VERSION=24.22.3
 ARG YARN_VERSION=1.22.22
 ARG PNPM_VERSION=9.9.0
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
