@@ -22,6 +22,7 @@ Polydice's base docker image for Rails applications.
 
 | Version | Ruby   | Node.js | Yarn    | Bundler | pnpm  | ARM64 |
 |---------|--------|---------|---------|---------|-------|-------|
+| 0.36.0  | 3.4.13 | 24.22.3 | 1.22.22 | 2.6.9   | 9.9.0 | ✅    |
 | 0.35.0  | 3.4.13 | 18.18.0 | 1.22.22 | 2.6.9   | 9.9.0 | ✅    |
 | 0.34.0  | 3.4.11 | 18.18.0 | 1.22.22 | 2.6.9   | 9.9.0 | ✅    |
 | 0.33.0  | 3.3.12 | 18.18.0 | 1.22.22 | 2.5.22  | 9.9.0 | ✅    |
@@ -43,6 +44,12 @@ Polydice's base docker image for Rails applications.
    - Build multi-arch images (amd64 + arm64)
    - Push to DockerHub
    - Sync to ECR Public
+
+## Changes in 0.36.0
+
+- Upgraded Node.js from 18.18.0 (EOL since 2025-04-30) to 24.22.3 LTS, which receives security fixes until 2028-04-30 ([October 2026 security releases](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases))
+- Ruby, Bundler, Yarn and pnpm are unchanged
+- The Docker Hub `latest` tag moves to this release, so images that build from `polydice/base:latest` get Node.js 24
 
 ## Changes in 0.35.0
 
