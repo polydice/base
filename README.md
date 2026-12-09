@@ -22,6 +22,7 @@ Polydice's base docker image for Rails applications.
 
 | Version | Ruby   | Node.js | Yarn    | Bundler | pnpm  | ARM64 |
 |---------|--------|---------|---------|---------|-------|-------|
+| 0.37.0  | 4.0.10 | 24.22.3 | 1.22.22 | 4.0.20  | 9.9.0 | ✅    |
 | 0.36.0  | 3.4.13 | 24.22.3 | 1.22.22 | 2.6.9   | 9.9.0 | ✅    |
 | 0.35.0  | 3.4.13 | 18.18.0 | 1.22.22 | 2.6.9   | 9.9.0 | ✅    |
 | 0.34.0  | 3.4.11 | 18.18.0 | 1.22.22 | 2.6.9   | 9.9.0 | ✅    |
@@ -44,6 +45,11 @@ Polydice's base docker image for Rails applications.
    - Build multi-arch images (amd64 + arm64)
    - Push to DockerHub
    - Sync to ECR Public
+
+## Changes in 0.37.0
+
+- Upgraded Ruby from 3.4.13 to 4.0.10
+- Upgraded Bundler from 2.6.9 to 4.0.20 (ships with Ruby 4.0.10; RubyGems/Bundler now share the same version number starting with the 4.0 series)
 
 ## Changes in 0.36.0
 
