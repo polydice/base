@@ -1,4 +1,4 @@
-ARG RUBY_VERSION=3.4.13
+ARG RUBY_VERSION=4.0.10
 FROM ruby:${RUBY_VERSION}-slim
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -28,7 +28,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   && rm -rf /var/lib/apt/lists/*
 ENV LD_PRELOAD=/usr/lib/libjemalloc.so.2
 
-ARG BUNDLER_VERSION=2.6.9
+ARG BUNDLER_VERSION=4.0.20
 RUN gem install -N bundler -v ${BUNDLER_VERSION}
 
 ARG NODE_VERSION=24.22.3
