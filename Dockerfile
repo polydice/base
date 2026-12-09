@@ -3,37 +3,16 @@ FROM ruby:${RUBY_VERSION}-slim
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-# jemalloc for better memory management
-RUN apt-get update && apt-get install -y --no-install-recommends libjemalloc2 \
-  && JEMALLOC_PATH=$(find /usr/lib -name "libjemalloc.so.2" | head -1) \
-  && [ -n "$JEMALLOC_PATH" ] || (echo "libjemalloc.so.2 not found" && exit 1) \
-  && ln -sf "$JEMALLOC_PATH" /usr/lib/libjemalloc.so.2 \
-  && rm -rf /var/lib/apt/lists/*
-ENV LD_PRELOAD=/usr/lib/libjemalloc.so.2
-
-# Install build tools and native extension dependencies
+# jemalloc for better memory management, build tools for native gem
+# extensions, curl for Volta, and runtime dependencies for Rails apps -
+# installed together to avoid repeating apt-get update/cleanup per group.
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    libjemalloc2 \
     build-essential \
     libpq-dev \
     libffi-dev \
-  && rm -rf /var/lib/apt/lists/*
-
-ARG BUNDLER_VERSION=2.6.9
-RUN gem install -N bundler -v ${BUNDLER_VERSION}
-
-ARG NODE_VERSION=24.22.3
-ARG YARN_VERSION=1.22.22
-ARG PNPM_VERSION=9.9.0
-RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
-  && rm -rf /var/lib/apt/lists/* \
-  && curl -fsSL https://get.volta.sh | bash
-ENV VOLTA_HOME=/root/.volta
-ENV VOLTA_FEATURE_PNPM=1
-ENV PATH=$VOLTA_HOME/bin:/usr/local/bin:$PATH
-RUN volta install node@${NODE_VERSION} && volta install yarn@${YARN_VERSION} && volta install pnpm@${PNPM_VERSION}
-
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends \
+    curl \
+    ca-certificates \
     dumb-init \
     default-mysql-client \
     default-libmysqlclient-dev \
@@ -43,7 +22,23 @@ RUN apt-get update \
     tar \
     shared-mime-info \
     libmcrypt4 \
+  && JEMALLOC_PATH=$(find /usr/lib -name "libjemalloc.so.2" | head -1) \
+  && [ -n "$JEMALLOC_PATH" ] || (echo "libjemalloc.so.2 not found" && exit 1) \
+  && ln -sf "$JEMALLOC_PATH" /usr/lib/libjemalloc.so.2 \
   && rm -rf /var/lib/apt/lists/*
+ENV LD_PRELOAD=/usr/lib/libjemalloc.so.2
+
+ARG BUNDLER_VERSION=2.6.9
+RUN gem install -N bundler -v ${BUNDLER_VERSION}
+
+ARG NODE_VERSION=24.22.3
+ARG YARN_VERSION=1.22.22
+ARG PNPM_VERSION=9.9.0
+RUN curl -fsSL https://get.volta.sh | bash
+ENV VOLTA_HOME=/root/.volta
+ENV VOLTA_FEATURE_PNPM=1
+ENV PATH=$VOLTA_HOME/bin:/usr/local/bin:$PATH
+RUN volta install node@${NODE_VERSION} && volta install yarn@${YARN_VERSION} && volta install pnpm@${PNPM_VERSION}
 
 # Don't add g++/make to buildDeps, or purge will remove build-essential
 WORKDIR /tmp
